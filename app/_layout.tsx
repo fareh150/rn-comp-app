@@ -11,9 +11,9 @@ import '../global.css';
 
 export default function RootLayout() {
   const backgroundColor = useThemeColor({
-    light: 'violet',
-    dark: 'blue',
-  }, 'background')
+    // light: 'white', // sets the color for light mode, overriding the value below
+    // dark: 'blue', // sets the color for dark mode
+  }, 'background') // This will use the colors defined in constants/Colors.ts
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
