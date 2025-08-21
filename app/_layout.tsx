@@ -5,7 +5,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
 
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 import '../global.css';
 
 export default function RootLayout() {
@@ -21,7 +21,10 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Text className='text-2xl font-bold'>Hola mundo</Text>
+      <View className='bg-light-background dark:bg-dark-background flex-1 items-center justify-center p-4'>
+        <Text className='text-2xl font-bold text-light-text dark:text-dark-text'>Hello World</Text>
+        <Text className='text-lg text-light-text dark:text-dark-text'>This is a sample app using Expo and React Navigation.</Text>
+      </View>
       {/* <Stack>
       </Stack> */}
       <StatusBar style="auto" />
