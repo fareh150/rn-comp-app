@@ -6,7 +6,8 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/useColorScheme';
 
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { Text, View } from 'react-native';
+import ThemeView from '@/presentation/shared/ThemeView';
+import { Text } from 'react-native';
 import '../global.css';
 
 export default function RootLayout() {
@@ -27,9 +28,9 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ backgroundColor: backgroundColor, flex: 1 }}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <View className='bg-light-background dark:bg-dark-background'>
+      <ThemeView className='bg-light-background dark:bg-dark-background' margin>
         <Text className='mt-10 text-2xl font-bold text-light-text dark:text-dark-text'>Hello World</Text>
-      </View>
+      </ThemeView>
       {/* <Stack>
       </Stack> */}
       </ThemeProvider>
