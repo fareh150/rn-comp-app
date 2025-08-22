@@ -6,8 +6,7 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/useColorScheme';
 
 import { useThemeColor } from '@/hooks/useThemeColor';
-import ThemeText from '@/presentation/shared/ThemeText';
-import ThemeView from '@/presentation/shared/ThemeView';
+import { Stack } from 'expo-router';
 import '../global.css';
 
 export default function RootLayout() {
@@ -28,13 +27,11 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ backgroundColor: backgroundColor, flex: 1 }}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <ThemeView margin>
-        <ThemeText className='mt-10' type='h1'>
-          Hello World
-        </ThemeText>
-      </ThemeView>
-      {/* <Stack>
-      </Stack> */}
+        <Stack>
+          <Stack.Screen
+            name="index"
+          />
+        </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>
   );
