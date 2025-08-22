@@ -27,9 +27,18 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ backgroundColor: backgroundColor, flex: 1 }}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack>
+        <Stack
+          screenOptions={{
+            headerShadowVisible: false,
+            contentStyle: { backgroundColor: backgroundColor },
+            headerStyle: { backgroundColor: backgroundColor },
+          }}
+        >
           <Stack.Screen
             name="index"
+            options={{
+              title: '',
+            }}
           />
         </Stack>
       </ThemeProvider>
