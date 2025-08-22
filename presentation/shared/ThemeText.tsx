@@ -11,7 +11,7 @@ interface Props extends TextProps{
 const ThemeText = ({
     className,
     type,
-    children,
+    //children,
     ...rest
 }: Props) => {
   return (
@@ -25,10 +25,10 @@ const ThemeText = ({
             type === 'link' && 'font-normal underline',
             className,
         ].join(' ')} {...rest}
-      >
-        {children}
-      </Text>
-  )
-}
-
-export default ThemeText
+      /> 
+      )
+    }
+    
+    export default ThemeText
+    {/* {children}
+  </Text> */}
