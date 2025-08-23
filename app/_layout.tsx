@@ -5,6 +5,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
 
+import { allRoutes } from '@/constants/Routes';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { Stack } from 'expo-router';
 import '../global.css';
@@ -40,6 +41,17 @@ export default function RootLayout() {
               title: '',
             }}
           />
+          {
+            allRoutes.map((route) => (
+              <Stack.Screen
+                key={route.name}
+                name={route.name}
+                options={{
+                  title: route.title,
+                }}
+              />
+            ))
+          }
         </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>
