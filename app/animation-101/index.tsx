@@ -1,45 +1,15 @@
+import { useAnimation } from '@/hooks/useAnimation';
 import ThemeButton from '@/presentation/shared/ThemeButton';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 
 const Animation101Screen = () => {
 
-  const animatedOpacity = useRef(new Animated.Value(0)).current;
-  const animatedTop = useRef(new Animated.Value(-100)).current;
+  const { animatedOpacity, animatedTop, fadeIn, fadeOut, startMovingTopPosition } = useAnimation();
 
-  const fadeIn = () =>
-  {
-    Animated.timing( animatedOpacity, {
-      toValue: 1,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
+  
 
-    Animated.timing( animatedTop, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-      easing: Easing.bounce,
-      // easing: Easing.elastic(3),
-    }).start();
-  }
-
-  const fadeOut = () =>
-  {
-    Animated.timing( animatedOpacity, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-    //}).start(() => animatedTop.setValue(-100));
-    }).start(() => animatedTop.resetAnimation());
-
-    // Animated.timing( animatedTop, {
-    //   toValue: -100,
-    //   duration: 300,
-    //   useNativeDriver: true,
-    // }).start();
-  }
+ 
 
   return (
     <ThemeView
@@ -61,11 +31,17 @@ const Animation101Screen = () => {
 
       <ThemeButton
         className='my-5'
-        onPress={fadeIn}
+        onPress={() => {
+          fadeIn({})
+          startMovingTopPosition({
+            easing: Easing.bounce,
+            duration: 700,
+          })
+        }}
       >FadeIn</ThemeButton>
       <ThemeButton
         className='my-5'
-        onPress={fadeOut}
+        onPress={() => fadeOut({})}
       >FadeOut</ThemeButton>
     </ThemeView>
   );
