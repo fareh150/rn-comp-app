@@ -1,11 +1,12 @@
 import ThemeButton from '@/presentation/shared/ThemeButton';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { useRef } from 'react';
-import { Animated } from 'react-native';
+import { Animated, Easing } from 'react-native';
 
 const Animation101Screen = () => {
 
   const animatedOpacity = useRef(new Animated.Value(0)).current;
+  const animatedTop = useRef(new Animated.Value(-100)).current;
 
   const fadeIn = () =>
   {
@@ -13,6 +14,14 @@ const Animation101Screen = () => {
       toValue: 1,
       duration: 300,
       useNativeDriver: true,
+    }).start();
+
+    Animated.timing( animatedTop, {
+      toValue: 0,
+      duration: 300,
+      useNativeDriver: true,
+      easing: Easing.bounce,
+      // easing: Easing.elastic(3),
     }).start();
   }
 
@@ -22,7 +31,14 @@ const Animation101Screen = () => {
       toValue: 0,
       duration: 300,
       useNativeDriver: true,
-    }).start();
+    //}).start(() => animatedTop.setValue(-100));
+    }).start(() => animatedTop.resetAnimation());
+
+    // Animated.timing( animatedTop, {
+    //   toValue: -100,
+    //   duration: 300,
+    //   useNativeDriver: true,
+    // }).start();
   }
 
   return (
@@ -37,6 +53,9 @@ const Animation101Screen = () => {
           height: 150,
           width: 150,
           opacity: animatedOpacity,
+          transform: [{
+            translateY: animatedTop
+          }]
         }}
       />
 
