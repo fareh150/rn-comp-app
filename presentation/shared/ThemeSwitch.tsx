@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Switch } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 import ThemeText from './ThemeText';
 
 interface Props {
@@ -16,9 +16,11 @@ const ThemeSwitch = ({ text, value, className, onValueChange }: Props) => {
         className={`flex flex-row items-center justify-between active:opacity-80 ${className}`}
     >
         {
-            text && <ThemeText type='h2' className='mb-1'>
+            text 
+            ? <ThemeText type='h2' className='mb-1'>
                 {text}
-            </ThemeText>
+            </ThemeText> 
+            : <View />
         }
         <Switch
             value={value}
