@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Animated, PanResponder, StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+// https://reactnative.dev/docs/animatedvaluexy
+
 const Animation102Screen = () => {
   const pan = useRef(new Animated.ValueXY()).current;
 
