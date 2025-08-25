@@ -105,7 +105,13 @@ const SectionListScreen = () => {
             </ThemeText>
           )}
 
-          //stickySectionHeadersEnabled
+          stickySectionHeadersEnabled
+
+          ListFooterComponent={() => (
+            <ThemeText type='h1' className='font-bold mb-10 bg-light-background dark:bg-dark-background p-2 rounded'>
+              Secciones: {houses.length}
+            </ThemeText>
+          )}
         />
       </ThemeCard>
     </ThemeView>
