@@ -1,5 +1,7 @@
 import ThemeCard from '@/presentation/shared/ThemeCard';
+import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
+import { SectionList } from 'react-native';
 
 
 interface Houses {
@@ -88,7 +90,10 @@ const SectionListScreen = () => {
   return (
     <ThemeView margin>
       <ThemeCard>
-        
+        <SectionList 
+          sections={houses}
+          renderItem={({ item }) => <ThemeText>{item}</ThemeText>}
+        />
       </ThemeCard>
     </ThemeView>
   );
