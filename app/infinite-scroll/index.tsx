@@ -1,7 +1,6 @@
-import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { useState } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, Image } from 'react-native';
 
 const InfiniteScrollScreen = () => {
 
@@ -21,11 +20,7 @@ const InfiniteScrollScreen = () => {
       <FlatList
         data={numbers}
         renderItem={({ item }) => (
-          <ThemeText
-            className='h-[250px]'
-          >
-            {item}
-          </ThemeText>
+          <ListItem number={item} />
         )}
         onEndReached={loadMore}
         keyExtractor={(item) => item.toString()}
@@ -35,3 +30,17 @@ const InfiniteScrollScreen = () => {
   );
 };
 export default InfiniteScrollScreen;
+
+interface ListItemProps {
+  number: number;
+}
+
+const ListItem = ({ number }: ListItemProps) =>
+{
+  return (
+    <Image
+      source = {{ uri: `https://picsum.photos/id/${number}/500/400` }}
+      style = {{ width: '100%', height: 400 }}
+    />
+  )
+}
