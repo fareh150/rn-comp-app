@@ -1,10 +1,34 @@
+import { useThemeColor } from '@/hooks/useThemeColor';
 import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { ScrollView } from 'react-native';
+import { useState } from 'react';
+import { RefreshControl, ScrollView } from 'react-native';
 
 const PullToRefreshScreen = () => {
+
+  const primaryColor = useThemeColor({}, 'primary');
+
+  const [isRefreshing, setIsRefreshing] = useState(false)
+
+  const onRefresh = async() =>
+  {
+    setIsRefreshing(true);
+
+    setTimeout(() => {
+      setIsRefreshing(false);
+    }, 3000);
+  }
+
   return (
-    <ScrollView>
+    <ScrollView
+      refreshControl={
+        <RefreshControl
+          refreshing={isRefreshing}
+          onRefresh={onRefresh}
+          colors={[primaryColor, 'green', 'orange']}
+        />
+      }
+    >
       <ThemeView margin>
         <ThemeText>PullToRefreshScreen</ThemeText>
       </ThemeView>
