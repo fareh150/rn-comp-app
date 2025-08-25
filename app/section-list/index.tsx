@@ -92,6 +92,7 @@ const SectionListScreen = () => {
       <ThemeCard>
         <SectionList 
           sections={houses}
+          keyExtractor={(item, index) => item + index}
           renderItem={({ item }) => <ThemeText>{item}</ThemeText>}
         />
       </ThemeCard>
