@@ -99,6 +99,11 @@ const SectionListScreen = () => {
               Personajes
             </ThemeText>
           )}
+          renderSectionHeader={({section}) => (
+            <ThemeText type='h1' className='bg-light-background dark:bg-dark-background p-2 rounded'>
+              {section.title}
+            </ThemeText>
+          )}
         />
       </ThemeCard>
     </ThemeView>
