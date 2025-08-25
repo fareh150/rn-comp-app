@@ -29,6 +29,7 @@ const InfiniteScrollScreen = () => {
         )}
         onEndReached={loadMore}
         keyExtractor={(item) => item.toString()}
+        onEndReachedThreshold={0.6}
       />
     </ThemeView>
   );
