@@ -1,11 +1,21 @@
+import { Stack } from 'expo-router'
 import React from 'react'
-import { Text, View } from 'react-native'
 
 const ModalLayout = () => {
   return (
-    <View>
-      <Text>ModalLayout</Text>
-    </View>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen
+        name="modal-window"
+        options={{
+          presentation: 'modal',
+        }}
+      />
+    </Stack>
   )
 }
 
