@@ -1,10 +1,14 @@
-import { View, Text } from 'react-native';
+import ThemeText from '@/presentation/shared/ThemeText';
+import ThemeView from '@/presentation/shared/ThemeView';
+import { ScrollView } from 'react-native';
 
 const PullToRefreshScreen = () => {
   return (
-    <View>
-      <Text>PullToRefreshScreen</Text>
-    </View>
+    <ScrollView>
+      <ThemeView margin>
+        <ThemeText>PullToRefreshScreen</ThemeText>
+      </ThemeView>
+    </ScrollView>
   );
 };
 export default PullToRefreshScreen;
