@@ -94,6 +94,11 @@ const SectionListScreen = () => {
           sections={houses}
           keyExtractor={(item, index) => item + index}
           renderItem={({ item }) => <ThemeText>{item}</ThemeText>}
+          ListHeaderComponent={() => (
+            <ThemeText type='h1' className='font-bold mb-3'>
+              Personajes
+            </ThemeText>
+          )}
         />
       </ThemeCard>
     </ThemeView>
