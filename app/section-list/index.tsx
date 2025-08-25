@@ -112,6 +112,8 @@ const SectionListScreen = () => {
               Secciones: {houses.length}
             </ThemeText>
           )}
+
+          showsVerticalScrollIndicator={false}
         />
       </ThemeCard>
     </ThemeView>
