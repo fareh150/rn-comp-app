@@ -1,10 +1,12 @@
+import { useThemeColor } from '@/hooks/useThemeColor';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { useState } from 'react';
-import { FlatList, Image } from 'react-native';
+import { ActivityIndicator, FlatList, Image, View } from 'react-native';
 
 const InfiniteScrollScreen = () => {
 
   const [numbers, setNumbers] = useState([1,2,3,4,5,6]);
+  const primaryColor = useThemeColor({}, 'primary');
 
   const loadMore = () =>
   {
@@ -25,6 +27,11 @@ const InfiniteScrollScreen = () => {
         onEndReached={loadMore}
         keyExtractor={(item) => item.toString()}
         onEndReachedThreshold={0.6}
+        ListFooterComponent={() => (
+          <View style={{ height: 150, justifyContent: 'center'}}>
+            <ActivityIndicator size={40} color={primaryColor} />
+          </View>
+        )}
       />
     </ThemeView>
   );
