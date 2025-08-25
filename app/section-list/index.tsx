@@ -104,6 +104,8 @@ const SectionListScreen = () => {
               {section.title}
             </ThemeText>
           )}
+
+          //stickySectionHeadersEnabled
         />
       </ThemeCard>
     </ThemeView>
