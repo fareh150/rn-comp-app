@@ -7,6 +7,10 @@ import { RefreshControl, ScrollView } from 'react-native';
 const PullToRefreshScreen = () => {
 
   const primaryColor = useThemeColor({}, 'primary');
+  const backgroundColor = useThemeColor({
+    dark: 'black',
+    light: 'white'
+  }, 'background');
 
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -26,6 +30,7 @@ const PullToRefreshScreen = () => {
           refreshing={isRefreshing}
           onRefresh={onRefresh}
           colors={[primaryColor, 'green', 'orange']}
+          progressBackgroundColor={backgroundColor}
         />
       }
     >
