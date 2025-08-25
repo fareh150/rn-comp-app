@@ -1,5 +1,6 @@
+import ThemeButton from '@/presentation/shared/ThemeButton';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Text } from 'react-native';
 
 const ModalScreen = () => {
@@ -10,6 +11,13 @@ const ModalScreen = () => {
           Open Modal
         </Text>
       </Link>
+
+      <ThemeButton
+        className='mx-4'
+        onPress={() => {router.push('/modal/modal-window')}}
+      >
+        Abrir Modal
+      </ThemeButton>
     </ThemeView>
   );
 };
