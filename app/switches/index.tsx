@@ -15,9 +15,22 @@ const Switches = () => {
     <ThemeView margin className='mt-2'>
       <ThemeCard>
         <ThemeSwitch
-          text="Active"
+          text="Activo"
           value={state.isActive}
           onValueChange={(value) => setState({...state, isActive: value})}
+          className='mb-4'
+        />
+        <ThemeSwitch
+          text="Hambriento"
+          value={state.isHungry}
+          onValueChange={(value) => setState({...state, isHungry: value})}
+          className='mb-4'
+        />
+        <ThemeSwitch
+          text="Feliz"
+          value={state.isHappy}
+          onValueChange={(value) => setState({...state, isHappy: value})}
+          className='mb-4'
         />
       </ThemeCard>
       
