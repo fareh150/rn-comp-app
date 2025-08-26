@@ -1,3 +1,4 @@
+import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { FlatList, Image, ImageSourcePropType, useWindowDimensions } from 'react-native';
 
@@ -66,6 +67,17 @@ const SlideItem = ({ item }: SlideItemProps) =>
           alignSelf: 'center',
         }}
       />
+      <ThemeText
+        type='h1'
+        className='text-light-primary dark:text-dark-primary'
+      >
+        {title}
+      </ThemeText>
+      <ThemeText
+        className='mt-10'
+      >
+        {desc}
+      </ThemeText>
     </ThemeView>
   )
 }
