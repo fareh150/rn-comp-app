@@ -37,6 +37,7 @@ const SlidesScreen = () => {
         renderItem={({ item }) => <SlideItem item={item} />}
         horizontal
         pagingEnabled
+        scrollEnabled={false}
       />
       <ThemeButton
         className='absolute bottom-10 right-5 w-[150px]'
