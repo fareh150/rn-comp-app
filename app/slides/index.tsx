@@ -1,3 +1,4 @@
+import ThemeButton from '@/presentation/shared/ThemeButton';
 import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { FlatList, Image, ImageSourcePropType, useWindowDimensions } from 'react-native';
@@ -37,6 +38,16 @@ const SlidesScreen = () => {
         horizontal
         pagingEnabled
       />
+      <ThemeButton
+        className='absolute bottom-10 right-5 w-[150px]'
+      >
+        Siguiente
+      </ThemeButton>
+      <ThemeButton
+        className='absolute bottom-10 right-5 w-[150px]'
+      >
+        Finalizar
+      </ThemeButton>
     </ThemeView>
   );
 };
