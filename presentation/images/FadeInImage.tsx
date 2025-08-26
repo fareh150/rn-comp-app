@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, Image, ImageStyle, StyleProp, View } from 'react-native';
 
 interface Props {
@@ -7,6 +7,9 @@ interface Props {
 }
 
 const FadeInImage = ({ uri, style }: Props) => {
+
+    const [isLoading, setIsLoading] = useState(true);
+
   return (
     <View
         style={{
@@ -14,10 +17,17 @@ const FadeInImage = ({ uri, style }: Props) => {
             alignItems: 'center',
         }}
     >
-      <ActivityIndicator />
+      {isLoading && (
+        <ActivityIndicator 
+          size={40}
+          color={'grey'}
+          style={{ position: 'absolute' }}
+        />
+      )}
       <Image
         source={{ uri }}
         style={[style]}
+        onLoadEnd={() => setIsLoading(false)}
       />
     </View>
   )
