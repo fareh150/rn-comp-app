@@ -2,11 +2,14 @@ import ThemeCard from '@/presentation/shared/ThemeCard';
 import ThemeSwitch from '@/presentation/shared/ThemeSwitch';
 import ThemeView from '@/presentation/shared/ThemeView';
 import { useState } from 'react';
-import { useColorScheme } from 'react-native';
+//import { useColorScheme } from 'react-native';
+import { useColorScheme } from 'nativewind';
+
+//https://www.nativewind.dev/docs/api/use-color-scheme
 
 const ThemesScreen = () => {
 
-  const theme = useColorScheme();
+  const { colorScheme, setColorScheme } = useColorScheme();
 
   const [darkModeSetting, setDarkModeSetting] = useState({
     darkMode: theme === 'dark',
