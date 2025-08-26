@@ -1,4 +1,5 @@
-import { ImageSourcePropType, Text, View } from 'react-native';
+import ThemeView from '@/presentation/shared/ThemeView';
+import { FlatList, Image, ImageSourcePropType, useWindowDimensions } from 'react-native';
 
 
 interface Slide {
@@ -27,9 +28,44 @@ const items: Slide[] = [
 
 const SlidesScreen = () => {
   return (
-    <View>
-      <Text>SlidesScreen</Text>
-    </View>
+    <ThemeView>
+      <FlatList
+        data={items}
+        keyExtractor={item => item.title}
+        renderItem={({ item }) => <SlideItem item={item} />}
+        horizontal
+        pagingEnabled
+      />
+    </ThemeView>
   );
 };
 export default SlidesScreen;
+
+interface SlideItemProps {
+  item: Slide;
+}
+
+
+const SlideItem = ({ item }: SlideItemProps) =>
+{
+
+  const { width } = useWindowDimensions();
+  const { title, desc, img } = item;
+
+  return (
+    <ThemeView
+      className='flex-1 rounded p-10 justify-center bg-red-500'
+      style={{ width }}
+    >
+      <Image
+        source={img}
+        style= {{
+          width: width * 0.7,
+          height: width * 0.7,
+          resizeMode: 'center',
+          alignSelf: 'center',
+        }}
+      />
+    </ThemeView>
+  )
+}
