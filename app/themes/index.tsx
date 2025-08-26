@@ -1,10 +1,52 @@
-import { View, Text } from 'react-native';
+import ThemeCard from '@/presentation/shared/ThemeCard';
+import ThemeSwitch from '@/presentation/shared/ThemeSwitch';
+import ThemeView from '@/presentation/shared/ThemeView';
+import { useState } from 'react';
+import { useColorScheme } from 'react-native';
 
 const ThemesScreen = () => {
+
+  const theme = useColorScheme();
+
+  const [darkModeSetting, setDarkModeSetting] = useState({
+    darkMode: theme === 'dark',
+    systemMode: false,
+  })
+
+  const setDarkMode = (value: boolean) =>
+  {
+    setDarkModeSetting({
+      darkMode: value,
+      systemMode: false,
+    })
+  }
+
+  const setSystemMode = (value: boolean) =>
+  {
+    setDarkModeSetting({
+      darkMode: darkModeSetting.darkMode,
+      systemMode: value,
+    })
+  }
+
   return (
-    <View>
-      <Text>ThemesScreen</Text>
-    </View>
+    <ThemeView margin>
+      <ThemeCard className='mt-50'>
+        <ThemeSwitch 
+          text='Dark Mode'
+          className='mb-5'
+          value={ darkModeSetting.darkMode }
+          onValueChange={ setDarkMode }
+        />
+
+        <ThemeSwitch
+          text='System Mode'
+          className='mb-5'
+          value={ darkModeSetting.systemMode }
+          onValueChange={ setSystemMode }
+        />
+      </ThemeCard>
+    </ThemeView>
   );
 };
 export default ThemesScreen;
