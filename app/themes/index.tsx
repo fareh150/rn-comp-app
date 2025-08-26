@@ -2,37 +2,23 @@ import { useThemeChangerContext } from '@/presentation/context/ThemeChangerConte
 import ThemeCard from '@/presentation/shared/ThemeCard';
 import ThemeSwitch from '@/presentation/shared/ThemeSwitch';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { useState } from 'react';
 
 //https://www.nativewind.dev/docs/api/use-color-scheme
 
 const ThemesScreen = () => {
-const { toggleTheme, currentTheme, setSystemTheme, isSystemTheme } = useThemeChangerContext();
+const { toggleTheme, currentTheme, setSystemTheme, isSystemTheme, disableSystemTheme } = useThemeChangerContext();
 
-  const [darkModeSetting, setDarkModeSetting] = useState({
-    darkMode: currentTheme === 'dark',
-    systemMode: isSystemTheme,
-  })
-
-  const setDarkMode = (value: boolean) =>
-  {
+  const setDarkMode = () => {
+    // Solo cambiar tema (y desactivar system mode)
     toggleTheme();
-    setDarkModeSetting({
-      darkMode: value,
-      systemMode: false,
-    })
   }
 
-  const setSystemMode = (value: boolean) =>
-  {
-    if (value)
-    {
+  const setSystemMode = (value: boolean) => {
+    if (value) {
       setSystemTheme();
+    } else {
+      disableSystemTheme(); // Solo desactivar, mantener tema actual
     }
-    setDarkModeSetting({
-      darkMode: darkModeSetting.darkMode,
-      systemMode: value,
-    })
   }
 
   return (
@@ -41,14 +27,14 @@ const { toggleTheme, currentTheme, setSystemTheme, isSystemTheme } = useThemeCha
         <ThemeSwitch 
           text='Dark Mode'
           className='mb-5'
-          value={ darkModeSetting.darkMode }
+          value={ currentTheme === 'dark' }
           onValueChange={ setDarkMode }
         />
 
         <ThemeSwitch
           text='System Mode'
           className='mb-5'
-          value={ darkModeSetting.systemMode }
+          value={ isSystemTheme }
           onValueChange={ setSystemMode }
         />
       </ThemeCard>
