@@ -1,7 +1,9 @@
 import ThemeButton from '@/presentation/shared/ThemeButton';
 import ThemeText from '@/presentation/shared/ThemeText';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { FlatList, Image, ImageSourcePropType, useWindowDimensions } from 'react-native';
+import { router } from 'expo-router';
+import { useRef, useState } from 'react';
+import { FlatList, Image, ImageSourcePropType, NativeScrollEvent, NativeSyntheticEvent, useWindowDimensions } from 'react-native';
 
 
 interface Slide {
@@ -29,26 +31,66 @@ const items: Slide[] = [
 ];
 
 const SlidesScreen = () => {
+
+  const flatListRef = useRef<FlatList>(null)
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [isScrollEnabled, setIsScrollEnabled] = useState(false);
+
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
+  {
+
+    if (isScrollEnabled) return;
+
+    const { contentOffset, layoutMeasurement } = event.nativeEvent;
+    const currentIndex = Math.floor(contentOffset.x / layoutMeasurement.width);
+
+    setCurrentSlideIndex(currentIndex > 0 ? currentIndex : 0);
+
+    // permitir scroll al terminar
+    if (currentIndex === items.length -1) {
+      setIsScrollEnabled(true);
+    }
+  }
+
+  const scrollToSlide = (index: number) =>
+  {
+    if (!flatListRef.current) return;
+
+    flatListRef.current!.scrollToIndex({ index, animated: true });
+    
+  }
+
   return (
     <ThemeView>
       <FlatList
+        ref={flatListRef}
         data={items}
         keyExtractor={item => item.title}
         renderItem={({ item }) => <SlideItem item={item} />}
         horizontal
         pagingEnabled
-        scrollEnabled={false}
+        scrollEnabled={isScrollEnabled}
+        onScroll={onScroll}
       />
-      <ThemeButton
-        className='absolute bottom-10 right-5 w-[150px]'
-      >
-        Siguiente
-      </ThemeButton>
-      <ThemeButton
-        className='absolute bottom-10 right-5 w-[150px]'
-      >
-        Finalizar
-      </ThemeButton>
+      {
+        (currentSlideIndex === items.length - 1)
+        ? (
+          <ThemeButton
+            className='absolute bottom-10 right-5 w-[150px]'
+            onPress={() => router.dismiss()}
+          >
+            Finalizar
+          </ThemeButton>
+        )
+        : (
+          <ThemeButton
+            className='absolute bottom-10 right-5 w-[150px]'
+            onPress={() => scrollToSlide(currentSlideIndex + 1)}
+          >
+            Siguiente
+          </ThemeButton>
+        )
+      }
     </ThemeView>
   );
 };
