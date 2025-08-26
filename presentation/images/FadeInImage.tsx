@@ -1,5 +1,6 @@
+import { useAnimation } from '@/hooks/useAnimation';
 import React, { useState } from 'react';
-import { ActivityIndicator, Image, ImageStyle, StyleProp, View } from 'react-native';
+import { ActivityIndicator, Animated, ImageStyle, StyleProp } from 'react-native';
 
 interface Props {
     uri: string;
@@ -9,9 +10,10 @@ interface Props {
 const FadeInImage = ({ uri, style }: Props) => {
 
     const [isLoading, setIsLoading] = useState(true);
+    const { fadeIn, animatedOpacity } = useAnimation();
 
   return (
-    <View
+    <Animated.View
         style={{
             justifyContent: 'center',
             alignItems: 'center',
@@ -24,12 +26,15 @@ const FadeInImage = ({ uri, style }: Props) => {
           style={{ position: 'absolute' }}
         />
       )}
-      <Image
+      <Animated.Image
         source={{ uri }}
-        style={[style]}
-        onLoadEnd={() => setIsLoading(false)}
+        style={[style, { opacity: animatedOpacity }]}
+        onLoadEnd={() => {
+            fadeIn({ duration: 2000 });
+            setIsLoading(false);
+        }}
       />
-    </View>
+    </Animated.View>
   )
 }
 
