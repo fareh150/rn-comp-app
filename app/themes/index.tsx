@@ -1,35 +1,22 @@
+import { useThemeChangerContext } from '@/presentation/context/ThemeChangerContext';
 import ThemeCard from '@/presentation/shared/ThemeCard';
 import ThemeSwitch from '@/presentation/shared/ThemeSwitch';
 import ThemeView from '@/presentation/shared/ThemeView';
-import { useColorScheme } from 'nativewind';
-import { useEffect, useState } from 'react';
-import { useColorScheme as useSystemColorScheme } from 'react-native';
+import { useState } from 'react';
 
 //https://www.nativewind.dev/docs/api/use-color-scheme
 
 const ThemesScreen = () => {
-
-  const { colorScheme, setColorScheme } = useColorScheme();
-  const systemColorScheme = useSystemColorScheme();
+const { toggleTheme, currentTheme, setSystemTheme, isSystemTheme } = useThemeChangerContext();
 
   const [darkModeSetting, setDarkModeSetting] = useState({
-    darkMode: colorScheme === 'dark',
-    systemMode: false,
+    darkMode: currentTheme === 'dark',
+    systemMode: isSystemTheme,
   })
-
-  // Detectar cambios del sistema cuando system mode está activo
-  useEffect(() => {
-    if (darkModeSetting.systemMode) {
-      setDarkModeSetting(prev => ({
-        ...prev,
-        darkMode: systemColorScheme === 'dark'
-      }));
-    }
-  }, [systemColorScheme, darkModeSetting.systemMode]);
 
   const setDarkMode = (value: boolean) =>
   {
-    setColorScheme( value ? 'dark' : 'light' );
+    toggleTheme();
     setDarkModeSetting({
       darkMode: value,
       systemMode: false,
@@ -38,11 +25,12 @@ const ThemesScreen = () => {
 
   const setSystemMode = (value: boolean) =>
   {
-    if (value) {
-      setColorScheme('system');
+    if (value)
+    {
+      setSystemTheme();
     }
     setDarkModeSetting({
-      darkMode: value ? systemColorScheme === 'dark' : darkModeSetting.darkMode,
+      darkMode: darkModeSetting.darkMode,
       systemMode: value,
     })
   }
